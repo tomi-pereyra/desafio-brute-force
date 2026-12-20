@@ -10,17 +10,6 @@ Documentação de estudos, reflexões técnicas e exemplos de código baseados n
 
 Um dos aprendizados centrais das aulas é a importância de isolar completamente o ambiente de estudos antes de qualquer teste de segurança:
 
-```mermaid
-flowchart LR
-    Host["Máquina Host (VirtualBox)"]
-    subgraph RedePrivada ["Rede Interna Isolada (Host-Only)"]
-        Kali["VM 1: Kali Linux<br/>(Estação de Auditoria)"]
-        Target["VM 2: Metasploitable 2 + DVWA<br/>(Ambiente Vulnerável de Estudo)"]
-        Kali <-->|"Comunicação local sem acesso à internet"| Target
-    end
-    Host --- RedePrivada
-```
-
 ### Boas práticas adotadas na preparação do ambiente
 - **Rede *Host-Only*:** permite que apenas as máquinas virtuais conversem entre si em uma sub-rede privada, impedindo qualquer tráfego acidental para a internet ou para a rede externa.
 - **Snapshots antes dos testes:** criar um *snapshot* inicial da máquina alvo garante restauração imediata ao estado limpo caso alguma configuração seja alterada durante os experimentos.
@@ -125,7 +114,6 @@ Trecho ilustrativo da validação em tempo constante e resposta genérica:
 ```python
 record = self._users.get(username)
 if record is None:
-    # Mantém o custo computacional semelhante para dificultar enumeração por tempo
     self._hash_password(password, b"0" * 16)
     valid = False
 else:
