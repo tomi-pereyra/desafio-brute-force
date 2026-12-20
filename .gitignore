@@ -1,0 +1,14 @@
+# Arquivos de mídia e gravações locais (evita subir arquivos pesados para o Git)
+*.mp4
+*.mkv
+*.mov
+*.avi
+Captura de tela*.png
+
+# Arquivos temporários de sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.pyc
+.venv/
